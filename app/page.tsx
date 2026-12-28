@@ -91,9 +91,18 @@ export default function Home() {
   const monthProfitTotal = monthlySales.reduce((t,s) => t+s.profit, 0);
   const monthPurchaseTotal = monthlyPurchases.reduce((t,p) => t+p.total, 0);
   const monthUnitsSold = monthlySales.reduce((t,s) => t+s.quantity, 0);
-  const availableMonths = Array.from(
+  const year = selectedMonth ? Number(selectedMonth.slice(0, 4)) : 0;
+
+const monthsOfYear = selectedMonth
+  ? Array.from(
+      { length: 12 },
+      (_, i) => `${year}-${String(i + 1).padStart(2, "0")}`
+    )
+  : [];
+
+const availableMonths = Array.from(
   new Set([
-    selectedMonth,
+    ...monthsOfYear,
     ...sales.map(s => monthKey(s.date)),
     ...purchases.map(p => monthKey(p.date))
   ].filter(Boolean))
